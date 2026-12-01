@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7c6d9">
+<title>روح قلبي ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&display=swap');
+:root{--pink:#f7c6d9;--pink2:#e98db5;--deep:#8d3c63;--ink:#4c2638;--cream:#fff8fb;--rose:#fce7f0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#opening{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 25% 20%,#fff 0,#fce3ee 40%,#f4b9d1 100%);transition:opacity .8s,visibility .8s}
+#opening.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.open-card{max-width:600px;width:100%;padding:42px 25px;border:1px solid #fff9;border-radius:32px;background:#ffffffa8;box-shadow:0 20px 70px #a94b7522;backdrop-filter:blur(12px)}
+.eyebrow{letter-spacing:3px;color:var(--deep);font-size:.8rem;font-weight:700}
+.open-card h1{font-family:'Playfair Display','Cairo',serif;font-size:clamp(2.7rem,8vw,5.3rem);line-height:1.15;margin:18px 0;color:#9c416d}
+.open-card p{color:#765064;margin:0 0 26px}
+.primary{border:0;border-radius:999px;padding:13px 30px;color:white;background:linear-gradient(135deg,#d66f9d,#a64d79);box-shadow:0 9px 24px #b45c842e;transition:transform .2s}
+.primary:hover{transform:translateY(-3px)}
+.heart{font-size:2rem;color:#c95c8c;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.floating{position:absolute;color:#d66f9d;opacity:.55;animation:float 7s ease-in-out infinite;font-size:1.5rem}
+.f1{top:12%;left:12%}.f2{right:13%;top:23%;animation-delay:1s}.f3{bottom:12%;left:22%;animation-delay:2s}.f4{bottom:18%;right:12%;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-20px) rotate(12deg)}}
+header{padding:24px 7%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:800;color:#a34a75;font-size:1.1rem}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#86516b;font-size:.9rem}
+.music-toggle{border:1px solid #edc0d3;background:#fff8fb;color:#a34a75;border-radius:999px;padding:8px 14px}
+.hero{padding:55px 7% 85px;text-align:center;position:relative;background:linear-gradient(180deg,#fce7f0,transparent)}
+.hero .small{color:#a34a75;letter-spacing:2px;font-size:.85rem}
+.hero h2{font-family:'Playfair Display','Cairo',serif;font-size:clamp(2.5rem,7vw,5rem);color:#9c416d;margin:10px 0}
+.hero p{max-width:650px;margin:0 auto 26px;color:#79566a;line-height:2}
+.section{padding:70px 7%;max-width:1300px;margin:auto}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head .kicker{color:#c06a91;font-size:.8rem;letter-spacing:2px}
+.section-head h2{font-family:'Playfair Display','Cairo',serif;font-size:clamp(2rem,5vw,3.2rem);color:#9c416d;margin:5px 0}
+.section-head p{color:#89677a;margin:0}
+.letter{max-width:850px;margin:auto;background:#fff;border:1px solid #f3d8e4;border-radius:26px;padding:clamp(24px,5vw,55px);box-shadow:0 15px 45px #a94b7510;position:relative}
+.letter:before{content:"♡";position:absolute;top:18px;left:24px;color:#e9a7c4;font-size:2rem}
+.letter p{font-size:1.05rem;line-height:2.35;white-space:pre-line;margin:0}
+.signature{margin-top:24px;color:#bd5c8b;font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.photo{border:0;padding:0;background:#f6d7e5;border-radius:20px;overflow:hidden;aspect-ratio:4/5;position:relative;box-shadow:0 12px 25px #9d4b7014;transition:transform .25s}
+.photo:hover{transform:translateY(-5px) rotate(-.5deg)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .fallback{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(145deg,#f8dce8,#f0b7d0);color:#9d4b70;font-size:1.05rem}
+.photo img:not([src=""])+.fallback{display:none}
+.photo figcaption{position:absolute;bottom:0;right:0;left:0;padding:16px 12px;color:white;text-align:center;background:linear-gradient(transparent,#3d1830b8);font-size:.9rem}
+.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.video-card{background:white;border:1px solid #f1d4e1;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #a94b7510}
+.video-cover{width:100%;aspect-ratio:16/10;position:relative;display:grid;place-items:center;background:linear-gradient(135deg,#f7d4e3,#eaa4c2);color:#9d4b70}
+.video-cover img{position:absolute;width:100%;height:100%;object-fit:cover}
+.play{width:58px;height:58px;border-radius:50%;background:#fffdfdcc;display:grid;place-items:center;color:#b45380;font-size:1.5rem;z-index:1;box-shadow:0 6px 20px #702b4b22}
+.video-info{padding:15px 18px}
+.video-info h3{margin:0;color:#9c416d;font-size:1.05rem}
+.video-info p{margin:5px 0 0;color:#97788a;font-size:.85rem}
+footer{text-align:center;padding:45px 20px;background:#f9e2ec;color:#a34a75}
+footer .big-heart{font-size:2rem}
+#viewer{position:fixed;inset:0;background:#2c1422ed;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}
+#viewer.show{display:flex}
+.viewer-inner{width:min(100%,950px);position:relative;text-align:center}
+#viewer img,#viewer video{max-width:100%;max-height:78vh;border-radius:15px}
+.close{position:absolute;top:-42px;left:0;border:0;background:#fff;color:#9c416d;border-radius:50%;width:38px;height:38px;font-size:1.4rem}
+#viewerCaption{color:white;margin-top:12px}
+@media(max-width:800px){.gallery,.videos{grid-template-columns:repeat(2,1fr)}header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}}
+@media(max-width:520px){.gallery,.videos{grid-template-columns:1fr 1fr;gap:10px}.section{padding:50px 5%}.photo{border-radius:14px}.video-card{border-radius:14px}.video-info{padding:10px}.video-info h3{font-size:.9rem}nav{gap:12px}.open-card{padding:32px 18px}}
+</style>
+</head>
+<body>
+<div id="opening">
+  <span class="floating f1">♡</span><span class="floating f2">✦</span><span class="floating f3">♡</span><span class="floating f4">✧</span>
+  <div class="open-card">
+    <div class="heart">♡</div>
+    <div class="eyebrow">A LITTLE GIFT FOR YOU</div>
+    <h1>Happy Birthday</h1>
+    <p>فيه حاجة صغيرة معمولة مخصوص علشانك...</p>
+    <button class="primary" id="openGift">افتحي هديتك ♡</button>
+  </div>
+</div>
+
+<audio id="bgMusic" loop preload="auto"><source src="media/Mohammed Saeed - Sa_at _ محمد سعيد - ساعات(M4A_128K).m4a" type="audio/mpeg"></audio>
+
+<header>
+  <div class="logo">♡ A little birthday surprise</div>
+  <nav><a href="#letter">الرسالة</a><a href="#gallery">صورنا</a><a href="#videos">فيديوهات</a></nav>
+  <button class="music-toggle" id="musicToggle">♫ تشغيل الموسيقى</button>
+</header>
+
+<section class="hero">
+  <div class="small">A DAY AS SPECIAL AS YOU</div>
+  <h2>كل سنة وإنتِ أجمل حكاية ♡</h2>
+  <p>النهارده يوم مميز❤️، علشان هو اليوم اللي اتولدت فيه اجمل بنوته في الدنيا كلها</p>
+  <a class="primary" href="#letter" style="display:inline-block;text-decoration:none">اقرئي رسالتك</a>
+</section>
+
+<section class="section" id="letter">
+  <div class="section-head"><div class="kicker">FROM MY HEART</div><h2>رسالة ليكي</h2><p>كلام بسيط، بس من القلب</p></div>
+  <article class="letter">
+    <!-- عدّل الرسالة التالية واكتب كلامك الشخصي -->
+    <p>
+      عايز اقولك انك اجمل حاجه حصلت في حياتي و عايز اقولك اني بحبك اووي 💕
+     و عايز اقولك احلي كل سنه و انتي طيبه يا نور عيني و ربنا يخليكي ليا يا روح قلبي ❤️
+     لازم تعرفي انك اغلي حاجه في حياتي و اني مقدرش استغني عنك لحظه اصلا ولا اقدر اعيش من غيرك 😘
+     بدعي ربنا انك تفضلي معايا و منوره حياتي بجمالك ده كده و بضحكتك الي بعشقها دي ❤️
+     كل سنه و انتي طيبه يا احن شخص في الدنيا عقبال يارب سنين كتيره تفضلي فيها جنبي و معايا
+     انهارده اجمل يوم في الدنيا كلها علشان ده اليوم الي نورتي فيه الدنيا كلها يا نور عيني 💖😘
+    </p>
+    <div class="signature">بحبك اووي يا مراتي يا نور عيني ♡</div>
+  </article>
+</section>
+
+<section class="section" id="gallery">
+  <div class="section-head"><div class="kicker">LITTLE MOMENTS</div><h2>صور وذكريات</h2><p>كل صورة معاكي بحياه جديده ليا</p></div>
+  <div class="gallery">
+    <button class="photo" data-photo="media/IMG_20261130_215018_022.jpg" data-caption="ذكرى جميلة ♡"><img src="media/IMG_20261130_215018_022.jpg" alt="صورة ذكرى 1" onerror="this.style.display='none'"><span class="fallback">حطي صورتك هنا ♡</span><figcaption>ذكرى جميلة ♡</figcaption></button>
+    <button class="photo" data-photo="media/Snapchat-1556294676.jpg" data-caption="يوم مميز"><img src="media/Snapchat-1556294676.jpg" alt="صورة ذكرى 2" onerror="this.style.display='none'"><span class="fallback">حطي صورتك هنا ♡</span><figcaption>يوم مميز</figcaption></button>
+    <button class="photo" data-photo="media/IMG_20261130_215044_979.jpg" data-caption="ضحكة متتنسيش"><img src="media/IMG_20261130_215044_979.jpg" alt="صورة ذكرى 3" onerror="this.style.display='none'"><span class="fallback">حطي صورتك هنا ♡</span><figcaption>ضحكة متتنسيش</figcaption></button>
+    <button class="photo" data-photo="media/img13.jpg" data-caption="أحلى وقت"><img src="media/img13.jpg" alt="صورة ذكرى 4" onerror="this.style.display='none'"><span class="fallback">حطي صورتك هنا ♡</span><figcaption>أحلى وقت</figcaption></button>
+    <button class="photo" data-photo="media/129bda44423a97003fe2a5c7c97d601f.jpg" data-caption="لحظة من القلب"><img src="media/129bda44423a97003fe2a5c7c97d601f.jpg" alt="صورة ذكرى 5" onerror="this.style.display='none'"><span class="fallback">حطي صورتك هنا ♡</span><figcaption>لحظة من القلب</figcaption></button>
+    <button class="photo" data-photo="media/IMG_20261130_215045_122.jpg" data-caption="دايمًا ذكرياتنا حلوة"><img src="media/IMG_20261130_215045_122.jpg" alt="صورة ذكرى 6" onerror="this.style.display='none'"><span class="fallback">حطي صورتك هنا ♡</span><figcaption>دايمًا ذكرياتنا حلوة</figcaption></button>
+  </div>
+</section>
+
+<section class="section" id="videos">
+  <div class="section-head"><div class="kicker">PRESS PLAY</div><h2>لحظات متتصورش بالكلام</h2><p>اضغطي على الفيديو♡</p></div>
+  <div class="videos">
+    <div class="video-card"><button class="video-cover" data-video="media/Snapchat-89850273.mp4" data-caption="فيديو ذكرى 1"><span class="play">▶</span></button><div class="video-info"><h3>ذكرى من القلب</h3><p>اضغطي لمشاهدة الفيديو</p></div></div>
+    <div class="video-card"><button class="video-cover" data-video="media/VID-20251206-WA0003.mp4" data-caption="فيديو ذكرى 2"><span class="play">▶</span></button><div class="video-info"><h3>وقت حلو</h3><p>اضغطي لمشاهدة الفيديو</p></div></div>
+    <div class="video-card"><button class="video-cover" data-video="media/lv_0_20261130223550.mp4" data-caption="فيديو ذكرى 3"><span class="play">▶</span></button><div class="video-info"><h3>أحلى لحظات</h3><p>اضغطي لمشاهدة الفيديو</p></div></div>
+  </div>
+</section>
+
+<footer><div class="big-heart">♡</div><h2>كل سنة وإنتِ بخير</h2><p>أتمنى لكِ سنة مليانة حب وفرحة وأيام وردية.</p><small>Made with love, just for you</small></footer>
+
+<div id="viewer" aria-modal="true" role="dialog">
+  <div class="viewer-inner"><button class="close" id="closeViewer" aria-label="إغلاق">×</button><div id="viewerMedia"></div><div id="viewerCaption"></div></div>
+</div>
+<script>
+const music=document.getElementById('bgMusic');
+const opening=document.getElementById('opening');
+const musicToggle=document.getElementById('musicToggle');
+let giftOpened=false, musicWanted=false, videoWasPlayingMusic=false;
+function updateMusicButton(){musicToggle.textContent=music.paused?'♫ تشغيل الموسيقى':'♫ إيقاف الموسيقى';}
+async function startMusic(){
+  musicWanted=true;
+  try{await music.play();}catch(e){musicWanted=false;alert('حطي ملف الأغنية داخل assets/music باسم birthday-song.mp3');}
+  updateMusicButton();
+}
+function pauseMusic(){music.pause();updateMusicButton();}
+document.getElementById('openGift').addEventListener('click',async()=>{
+  giftOpened=true;opening.classList.add('hidden');await startMusic();
+});
+musicToggle.addEventListener('click',async()=>{if(music.paused)await startMusic();else{musicWanted=false;pauseMusic();}});
+const viewer=document.getElementById('viewer'), viewerMedia=document.getElementById('viewerMedia'), caption=document.getElementById('viewerCaption');
+function openViewer(element,type){
+  viewerMedia.innerHTML='';
+  caption.textContent=element.dataset.caption||'';
+  if(type==='video'){
+    videoWasPlayingMusic=!music.paused;
+    pauseMusic();
+    const video=document.createElement('video');
+    video.src=element.dataset.video;video.controls=true;video.autoplay=true;video.playsInline=true;
+    video.style.width='100%';video.addEventListener('ended',closeViewer);
+    viewerMedia.appendChild(video);
+  }else{
+    const img=document.createElement('img');img.src=element.dataset.photo;img.alt=caption.textContent;viewerMedia.appendChild(img);
+  }
+  viewer.classList.add('show');
+}
+function closeViewer(){
+  const video=viewerMedia.querySelector('video');
+  if(video){video.pause();video.removeAttribute('src');video.load();}
+  viewer.classList.remove('show');viewerMedia.innerHTML='';
+  if(videoWasPlayingMusic&&musicWanted){music.play().catch(()=>{});}
+  videoWasPlayingMusic=false;updateMusicButton();
+}
+document.querySelectorAll('.photo').forEach(el=>el.addEventListener('click',()=>openViewer(el,'photo')));
+document.querySelectorAll('[data-video]').forEach(el=>el.addEventListener('click',()=>openViewer(el,'video')));
+document.getElementById('closeViewer').addEventListener('click',closeViewer);
+viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer();});
+music.addEventListener('play',updateMusicButton);music.addEventListener('pause',updateMusicButton);
+</script>
+</body>
+</html>
